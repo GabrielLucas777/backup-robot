@@ -1,0 +1,1 @@
+{"compressao_zip":false,"destino":"D:/Backups","intervalo_minutos":60,"notificacao":{"telegram_chat_id":"","telegram_token":"","webhook_url":""},"origens":["C:/Users/Gabriel/Documents","C:/Users/Gabriel/Pictures"],"retencao_dias":30,"retencao_quantidade":5}
