@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💾 Backup Robot
+# Backup Robot
 
 ### Robô RPA de backup e conferência de integridade
 
@@ -22,21 +22,21 @@ Backup que ninguém confere é só uma cópia torcendo para estar inteira.
 Este robô copia, registra o hash de cada arquivo e prova depois que
 o backup continua íntegro.
 
-## ✨ O que ele faz
+## O que ele faz
 
-- 🖥️ **Interface gráfica em CustomTkinter** — escolhe as pastas, ajusta a
+- **Interface gráfica em CustomTkinter** — escolhe as pastas, ajusta a
   retenção e faz backup ou conferência com dois cliques.
-- 🤖 **Robô autônomo** — modo `--watch` ou agendamento no Windows rodam
+- **Robô autônomo** — modo `--watch` ou agendamento no Windows rodam
   o backup sozinho, sem supervisão.
-- 🔁 **Incremental por hash SHA-256** — arquivo igual não é recopiado;
+- **Incremental por hash SHA-256** — arquivo igual não é recopiado;
   só entra na rodada o que é novo ou mudou.
-- ✅ **Conferência de integridade** — o `--verify` recalcula o hash de
+- **Conferência de integridade** — o `--verify` recalcula o hash de
   tudo no destino e aponta arquivo corrompido ou ausente.
-- 📊 **Relatório auditável** — manifesto, CSV e JSON com cada arquivo,
+- **Relatório auditável** — manifesto, CSV e JSON com cada arquivo,
   tamanho, hash e o que aconteceu com ele.
-- 🔔 **Notificação opcional** — webhook ou Telegram ao terminar a rodada.
+- **Notificação opcional** — webhook ou Telegram ao terminar a rodada.
 
-## 🖥️ Interface gráfica
+## Interface gráfica
 
 ```bash
 pip install -r requirements.txt
@@ -61,7 +61,7 @@ A interface é só a casca: ela reaproveita a mesma engine, config e
 relatório da CLI. O backup roda fora da thread da janela, então a tela
 não congela enquanto o robô trabalha.
 
-## 🔄 Como o robô funciona
+## Como o robô funciona
 
 **Gatilho → Varredura → Cópia incremental → Relatório**
 
@@ -81,7 +81,7 @@ que está no destino e aponta arquivo **corrompido** ou **ausente**.
 
 Detalhes de cada módulo em [docs/arquitetura.md](docs/arquitetura.md).
 
-## 📦 Instalação
+## Instalação
 
 Requer Python 3.10+. A CLI e o robô usam só a biblioteca padrão;
 o CustomTkinter é necessário apenas para a interface gráfica.
@@ -95,7 +95,7 @@ copy config.example.json config.json
 
 Edite o `config.json` com suas pastas de origem e destino.
 
-## ▶️ Uso pela linha de comando
+## ▶Uso pela linha de comando
 
 ```bash
 # Backup agora usando o config.json
@@ -108,7 +108,7 @@ python -m backup_robot --config config.json --verify
 python -m backup_robot --config config.json --watch
 ```
 
-## ⚙️ Configuração (`config.json`)
+## Configuração (`config.json`)
 
 | Campo | O que faz |
 |---|---|
@@ -123,7 +123,7 @@ python -m backup_robot --config config.json --watch
 Na interface gráfica, origens, destino, retenção e compressão vêm da
 tela; o restante continua vindo do `config.json`.
 
-## 🗓️ Agendamento no Windows
+## Agendamento no Windows
 
 Para o robô fazer backup todo dia às 22h sem supervisão:
 
@@ -131,7 +131,7 @@ Para o robô fazer backup todo dia às 22h sem supervisão:
 schtasks /create /tn "Backup Robot" /tr "python -m backup_robot --config C:\caminho\config.json" /sc daily /st 22:00
 ```
 
-## 🛡️ Segurança
+## Segurança
 
 - **Incremental por hash SHA-256**: arquivo igual não é recopiado e
   qualquer alteração é detectada na conferência.
@@ -142,7 +142,7 @@ schtasks /create /tn "Backup Robot" /tr "python -m backup_robot --config C:\cami
   configurar um canal.
 - Toda execução gera manifesto e relatório auditável em CSV e JSON.
 
-## 🧪 Testes
+## Testes
 
 ```bash
 pip install -r requirements.txt
@@ -154,7 +154,7 @@ não recopia arquivo igual, `--verify` detecta arquivo corrompido e
 ausente, retenção apaga o velho e mantém o recente, backup em ZIP) e
 os callbacks da interface, sem precisar de display.
 
-## 🗂️ Estrutura
+## Estrutura
 
 ```
 app.py                  ponto de entrada da interface gráfica
